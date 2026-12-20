@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+ * VALI SMART MAP design tokens.
+ * Dark-first: deep midnight surfaces, one restrained signal accent (teal)
+ * and one caution accent (amber) used only for warnings and demo labels.
+ */
+@theme {
+  --color-midnight-950: #060a13;
+  --color-midnight-900: #0a1020;
+  --color-midnight-800: #0f1830;
+  --color-midnight-700: #16213d;
+  --color-line: #1f2b48;
+  --color-line-strong: #2c3b60;
+
+  --color-ink: #e8edf7;
+  --color-ink-muted: #94a0bd;
+  --color-ink-faint: #66728f;
+
+  --color-signal-300: #7fe8dc;
+  --color-signal-400: #46d7c8;
+  --color-signal-500: #22b8aa;
+  --color-signal-900: #0b3b3a;
+
+  --color-caution-400: #f2b544;
+  --color-caution-900: #3a2a0a;
+  --color-danger-400: #f06b6b;
+  --color-success-400: #5fd48a;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+
+  --text-display: clamp(2rem, 1.2rem + 3.4vw, 3.5rem);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-midnight-950);
+}
+
+body {
+  background: var(--color-midnight-950);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-signal-900);
+  color: var(--color-signal-300);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal-400);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
