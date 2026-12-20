@@ -27,6 +27,14 @@
 - VALI CRM never sends messages; it only records your own follow-ups. Data is stored in this browser only (`vali.crm.v1`).
 - Checked in headless Chrome at mobile size: validation, add, stage move, consent, task, note, activity log, task completion, reload persistence, stage filter, delete; no console errors.
 
+## Completed (VALI PORTAL, demo mode)
+- `/portal`: optional photo (JPEG/PNG/WebP, max 8 MB, preview only, never uploaded), user types the sign text, keyword-based category suggestion with the matched words shown, name-similarity matching against demo records and this device's businesses (possible match / possible duplicate), mandatory confirmation checkbox, then "Create profile on this device" (unverified, not published).
+- **OCR is not connected.** `features/portal/ocr.ts` defines the provider interface; the only implementation is manual entry and reports `connected: false`. A real provider needs server-side processing and explicit consent before an image leaves the device.
+- Checked in headless Chrome with a real PNG upload: SVG rejected, preview, suggestions, duplicate flag, confirm gating, city validation, create, shows in dashboard, no-match message, and zero non-GET network requests (nothing uploaded).
+
+## Not completed
+Real OCR, image storage, ownership claim from a scanned sign (needs accounts), matching by location/phone.
+
 ## Not completed
 Multi-user workspaces, shared pipelines, workspace permissions, reminders as notifications, leads imported from VALI DISCOVER, export. (Need accounts/database.)
 
@@ -42,4 +50,4 @@ Everything in Phases 2-8: real data, auth, map, business profiles/claims, PORTAL
 - Decision on a real data source for the first city (e.g. owner-submitted, OpenStreetMap, licensed).
 
 ## Next milestone
-VALI PORTAL (photo upload flow with a mock OCR provider and mandatory user confirmation), then Digital Presence Scanner / Opportunity Scout, then Community. Supabase connection is intentionally postponed until the owner asks for it.
+Digital Presence Scanner / Opportunity Scout (rule-based, on existing profiles), then Community. Supabase connection is intentionally postponed until the owner asks for it.

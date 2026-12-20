@@ -115,7 +115,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "Photograph a business sign, extract visible text, suggest a category, check for possible matches and let the owner confirm.",
     group: "signature",
-    status: "planned",
+    status: "preview",
     phase: 3,
     icon: ScanLine,
     capabilities: [

@@ -23,3 +23,7 @@
 ## 2026-12-20 — VALI CRM (demo mode)
 - Extracted `lib/local/create-store.ts` (generic localStorage store) and rebuilt the business store on it; CRM uses its own key so modules stay independent.
 - CRM logic is pure (`features/crm/crm-store.ts`) and unit-tested; UI components only call it.
+
+## 2026-12-20 — VALI PORTAL (demo mode)
+- Chose not to fake OCR: a mock that invents text would simulate an integration. The provider interface exists; the user types the sign text.
+- Matching is token-based Dice similarity with a one-letter typo tolerance for words of 5+ letters; thresholds 0.5 (possible match) and 0.85 (possible duplicate). These are heuristics and are labelled "text similarity", not identity.
