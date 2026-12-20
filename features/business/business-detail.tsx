@@ -2,10 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Circle } from "lucide-react";
 import { Badge, OriginBadge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getRepositories } from "@/lib/services";
 import { computeCompleteness } from "./completeness";
+import { ClaimPanel } from "./claim-panel";
 import { PassportQr } from "./passport-qr";
 
 const NA = <span className="text-ink-faint">Information not yet available</span>;
@@ -89,11 +89,7 @@ export async function BusinessDetail({ id }: { id: string }) {
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <PassportQr businessId={business.id} isDemo={isDemo} />
-        <Card>
-          <h2 className="text-sm font-semibold">Own this business?</h2>
-          <p className="mt-2 text-sm text-ink-muted">Claiming needs sign-in and verification, which are not built yet.</p>
-          <Button variant="secondary" disabled className="mt-4">Claim — coming soon</Button>
-        </Card>
+        <ClaimPanel businessId={business.id} businessName={business.name} />
       </div>
     </article>
   );

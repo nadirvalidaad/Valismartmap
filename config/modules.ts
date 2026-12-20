@@ -80,7 +80,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "Business profiles, ownership claims, owner dashboard, offers, reviews with abuse controls and the Business Passport QR.",
     group: "core",
-    status: "planned",
+    status: "preview",
     phase: 2,
     icon: Building2,
     capabilities: [

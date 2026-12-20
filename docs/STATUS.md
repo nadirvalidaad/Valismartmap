@@ -15,8 +15,14 @@
 - VALI MAP: MapLibre GL JS map component, rendered only when `NEXT_PUBLIC_MAP_STYLE_URL` is set; honest "Not configured" state otherwise. **Untested against a real tile provider.**
 - Supabase repository adapter (public, cookie-less, RLS-protected reads) selected automatically when Supabase variables are set. **Unit-tested with a stubbed client only; never run against a live database.**
 
+## Completed (Phase 2b, demo mode, no database needed)
+- `/business` landing, `/business/new` (validated form), `/business/mine` (owner dashboard: completeness, improvement suggestions, edit, delete, claim requests).
+- "Request to claim" on every business page.
+- All of it is stored in this browser's localStorage only (`lib/local`). It is labelled "Saved on this device" and in the UI says nothing is sent anywhere or reviewed. Claims are never granted automatically.
+- Checked in headless Chrome at mobile size: validation messages, save, edit (completeness 42% to 50%), claim, persistence after reload, delete, no console errors.
+
 ## Not completed
-Phase 2b (next): sign-in/auth and session proxy, business creation, claim and verification flow, owner dashboard, business markers on the map (PostGIS read path), contact/hours columns in the schema.
+Sign-in/auth and session proxy, real verification, shared/published businesses, business markers on the map (PostGIS read path), contact/hours columns in the schema. These need the database and are deferred until you decide to connect Supabase.
 
 ## Not completed (later phases)
 Everything in Phases 2-8: real data, auth, map, business profiles/claims, PORTAL/OCR, MIRROR, WORLD LINK, CRM, community, TIME MACHINE, PWA manifest and icons, i18n, light theme.
@@ -27,4 +33,4 @@ Everything in Phases 2-8: real data, auth, map, business profiles/claims, PORTAL
 - Decision on a real data source for the first city (e.g. owner-submitted, OpenStreetMap, licensed).
 
 ## Next milestone
-Phase 2b: Supabase Auth, business creation + claim flow, owner dashboard, map markers. Needs a Supabase project with the migration applied.
+More database-free functions (see roadmap), e.g. Opportunity Scout, Digital Presence checklist, PORTAL upload flow with a mock OCR provider, CRM pipeline on the device-local store. Supabase connection is intentionally postponed until the owner asks for it.

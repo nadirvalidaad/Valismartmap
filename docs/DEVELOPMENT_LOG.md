@@ -13,3 +13,9 @@
 - Public reads use a cookie-less Supabase client so statically prerendered pages never touch cookies.
 - `/business/[id]` pre-renders enumerable records; a placeholder id keeps the build valid when none can be listed.
 - Business index `/business` is still a placeholder module page.
+
+## 2026-12-20 — Phase 2b (demo mode)
+- Decision (owner): build all functions first on demo/local data; connect Supabase later, when really needed.
+- Added device-local store behind a small pure-function module (`lib/local/store.ts`) + `useSyncExternalStore` hook, zod schemas, forms, dashboard, claim panel.
+- Fixed: a disabled placeholder `<option>` is excluded from FormData, which made empty selects report a confusing error; the placeholder is now selectable and validated.
+- Test lesson: stale `next-server` processes survive `pkill -f "next start"`; kill `next-server` too before re-testing a new build.
