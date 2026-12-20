@@ -19,3 +19,7 @@
 - Added device-local store behind a small pure-function module (`lib/local/store.ts`) + `useSyncExternalStore` hook, zod schemas, forms, dashboard, claim panel.
 - Fixed: a disabled placeholder `<option>` is excluded from FormData, which made empty selects report a confusing error; the placeholder is now selectable and validated.
 - Test lesson: stale `next-server` processes survive `pkill -f "next start"`; kill `next-server` too before re-testing a new build.
+
+## 2026-12-20 — VALI CRM (demo mode)
+- Extracted `lib/local/create-store.ts` (generic localStorage store) and rebuilt the business store on it; CRM uses its own key so modules stay independent.
+- CRM logic is pure (`features/crm/crm-store.ts`) and unit-tested; UI components only call it.

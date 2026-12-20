@@ -248,7 +248,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "New, Contacted, Interested, Meeting, Proposal Sent, Converted and Rejected stages with tasks, notes and activity records.",
     group: "growth",
-    status: "planned",
+    status: "preview",
     phase: 5,
     icon: Workflow,
     capabilities: ["Pipeline stages", "Tasks and reminders", "Workspace permissions"],

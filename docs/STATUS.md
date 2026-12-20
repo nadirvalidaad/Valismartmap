@@ -21,7 +21,16 @@
 - All of it is stored in this browser's localStorage only (`lib/local`). It is labelled "Saved on this device" and in the UI says nothing is sent anywhere or reviewed. Claims are never granted automatically.
 - Checked in headless Chrome at mobile size: validation messages, save, edit (completeness 42% to 50%), claim, persistence after reload, delete, no console errors.
 
+## Completed (VALI CRM, demo mode)
+- `/crm`: seven-stage pipeline (New, Contacted, Interested, Meeting, Proposal Sent, Converted, Rejected) with per-stage counts and filter.
+- Leads with notes, tasks with due dates (overdue flagged), a per-lead activity history, and a consent field ("has this person agreed to be contacted?").
+- VALI CRM never sends messages; it only records your own follow-ups. Data is stored in this browser only (`vali.crm.v1`).
+- Checked in headless Chrome at mobile size: validation, add, stage move, consent, task, note, activity log, task completion, reload persistence, stage filter, delete; no console errors.
+
 ## Not completed
+Multi-user workspaces, shared pipelines, workspace permissions, reminders as notifications, leads imported from VALI DISCOVER, export. (Need accounts/database.)
+
+## Not completed (earlier phases)
 Sign-in/auth and session proxy, real verification, shared/published businesses, business markers on the map (PostGIS read path), contact/hours columns in the schema. These need the database and are deferred until you decide to connect Supabase.
 
 ## Not completed (later phases)
@@ -33,4 +42,4 @@ Everything in Phases 2-8: real data, auth, map, business profiles/claims, PORTAL
 - Decision on a real data source for the first city (e.g. owner-submitted, OpenStreetMap, licensed).
 
 ## Next milestone
-More database-free functions (see roadmap), e.g. Opportunity Scout, Digital Presence checklist, PORTAL upload flow with a mock OCR provider, CRM pipeline on the device-local store. Supabase connection is intentionally postponed until the owner asks for it.
+VALI PORTAL (photo upload flow with a mock OCR provider and mandatory user confirmation), then Digital Presence Scanner / Opportunity Scout, then Community. Supabase connection is intentionally postponed until the owner asks for it.

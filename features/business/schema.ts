@@ -58,3 +58,17 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   }
   return out;
 }
+
+export const leadSchema = z.object({
+  name: z.string().trim().min(1, "Enter a name").max(120),
+  businessName: optionalText(160),
+  contact: optionalText(160),
+  source: optionalText(80),
+});
+
+export const noteSchema = z.object({ text: z.string().trim().min(1, "Write a note first").max(2000) });
+
+export const taskSchema = z.object({
+  title: z.string().trim().min(1, "Describe the task").max(160),
+  dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a due date"),
+});

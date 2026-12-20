@@ -4,7 +4,7 @@ import { MODULES, getModule } from "@/config/modules";
 import { ModulePage } from "@/features/modules/module-page";
 
 /** Modules with their own dedicated route are excluded here. */
-const DEDICATED = new Set(["discover", "map", "business"]);
+const DEDICATED = new Set(["discover", "map", "business", "crm"]);
 
 export function generateStaticParams() {
   return MODULES.filter((m) => !DEDICATED.has(m.slug)).map((m) => ({ module: m.slug }));
