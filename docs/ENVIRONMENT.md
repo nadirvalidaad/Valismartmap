@@ -4,7 +4,7 @@ All variables are optional in Phase 1. Leave them blank and the app runs in labe
 
 | Variable | Scope | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | public | Canonical site URL |
+| `NEXT_PUBLIC_SITE_URL` | public | Canonical site URL; required to generate Business Passport QR codes |
 | `NEXT_PUBLIC_SUPABASE_URL` | public | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | public | Publishable (anon-level) key; RLS protects data |
 | `NEXT_PUBLIC_MAP_STYLE_URL` | public | MapLibre style JSON from a provider whose terms you accepted |
@@ -19,7 +19,7 @@ All variables are optional in Phase 1. Leave them blank and the app runs in labe
 3. Apply `supabase/migrations/20261220000001_foundation.sql`: either `supabase link` + `supabase db push`, or paste the file into the SQL Editor.
 4. Restart `npm run dev`.
 
-Setting the variables alone does not switch the app to live data yet: the Supabase repository adapter arrives in Phase 2. Until then the UI keeps showing demo data and says so.
+Once both Supabase variables are set the app switches from demo data to the Supabase adapter. **Apply the migration first**, otherwise pages will show an error. The adapter has not been verified against a live project yet, and the tables start empty (no categories, cities or businesses), so insert categories and cities before expecting results.
 
 ## Maps
 

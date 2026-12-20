@@ -47,7 +47,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "Browse an expandable, localisable category taxonomy and discover businesses by location.",
     group: "core",
-    status: "planned",
+    status: "preview",
     phase: 2,
     icon: Compass,
     capabilities: [
@@ -63,7 +63,7 @@ export const MODULES: ModuleDefinition[] = [
     tagline: "Navigate countries, cities and localities.",
     description: "A MapLibre GL JS map with nearby discovery, clustering and business previews.",
     group: "core",
-    status: "planned",
+    status: "preview",
     phase: 2,
     icon: Map,
     capabilities: [

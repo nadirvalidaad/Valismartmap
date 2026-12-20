@@ -9,10 +9,10 @@ import type { Business, Category, City, Provenance } from "@/types/domain";
 const demo: Provenance = { origin: "demo" };
 
 export const DEMO_CITIES: City[] = [
-  { id: "demo-city-meerut", name: "Meerut", region: "Uttar Pradesh", countryCode: "IN", timeZone: "Asia/Kolkata", provenance: demo },
-  { id: "demo-city-delhi", name: "Delhi", region: "Delhi", countryCode: "IN", timeZone: "Asia/Kolkata", provenance: demo },
-  { id: "demo-city-singapore", name: "Singapore", region: "Singapore", countryCode: "SG", timeZone: "Asia/Singapore", provenance: demo },
-  { id: "demo-city-dubai", name: "Dubai", region: "Dubai", countryCode: "AE", timeZone: "Asia/Dubai", provenance: demo },
+  { id: "demo-city-meerut", name: "Meerut", center: { lat: 28.98, lng: 77.71 }, region: "Uttar Pradesh", countryCode: "IN", timeZone: "Asia/Kolkata", provenance: demo },
+  { id: "demo-city-delhi", name: "Delhi", center: { lat: 28.61, lng: 77.21 }, region: "Delhi", countryCode: "IN", timeZone: "Asia/Kolkata", provenance: demo },
+  { id: "demo-city-singapore", name: "Singapore", center: { lat: 1.35, lng: 103.82 }, region: "Singapore", countryCode: "SG", timeZone: "Asia/Singapore", provenance: demo },
+  { id: "demo-city-dubai", name: "Dubai", center: { lat: 25.2, lng: 55.27 }, region: "Dubai", countryCode: "AE", timeZone: "Asia/Dubai", provenance: demo },
 ];
 
 export const CATEGORIES: Category[] = [

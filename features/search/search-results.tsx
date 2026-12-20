@@ -1,6 +1,6 @@
 import { SearchX } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Badge, OriginBadge } from "@/components/ui/badge";
+import { BusinessCard } from "@/features/business/business-card";
 import { getRepositories } from "@/lib/services";
 
 function first(v: string | string[] | undefined): string | undefined {
@@ -37,26 +37,11 @@ export async function SearchResults({ searchParams }: { searchParams: Promise<Re
         </Card>
       ) : (
         <ul className="space-y-3">
-          {results.map((b) => {
-            const city = cities.find((c) => c.id === b.cityId);
-            const cat = categories.find((c) => c.slug === b.categorySlug);
-            return (
-              <li key={b.id}>
-                <Card className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="font-medium">{b.name}</h2>
-                    <p className="text-sm text-ink-muted">
-                      {[cat?.labels.en, b.locality, city?.name].filter(Boolean).join(" · ")}
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    <OriginBadge origin={b.provenance.origin} />
-                    {b.verification === "unverified" && <Badge>Unverified</Badge>}
-                  </div>
-                </Card>
-              </li>
-            );
-          })}
+          {results.map((b) => (
+            <li key={b.id} className="relative">
+              <BusinessCard business={b} cities={cities} categories={categories} />
+            </li>
+          ))}
         </ul>
       )}
     </section>

@@ -3,8 +3,11 @@ import { notFound } from "next/navigation";
 import { MODULES, getModule } from "@/config/modules";
 import { ModulePage } from "@/features/modules/module-page";
 
+/** Modules with their own dedicated route are excluded here. */
+const DEDICATED = new Set(["discover", "map"]);
+
 export function generateStaticParams() {
-  return MODULES.map((m) => ({ module: m.slug }));
+  return MODULES.filter((m) => !DEDICATED.has(m.slug)).map((m) => ({ module: m.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[module]">): Promise<Metadata> {
