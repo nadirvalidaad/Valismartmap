@@ -73,4 +73,8 @@ Everything in Phases 2-8: real data, auth, map, business profiles/claims, PORTAL
 - Decision on a real data source for the first city (e.g. owner-submitted, OpenStreetMap, licensed).
 
 ## Next milestone
-VALI MIRROR (city coverage view with data freshness and limitations, over demo data), then business comparison, then VALI MARKETPLACE (provider profiles, quote requests). Hosting on Vercel is the step that makes the app installable on a phone. Supabase connection is intentionally postponed until the owner asks for it.
+Business comparison, then VALI MARKETPLACE (provider profiles, quote requests). Hosting on Vercel is the step that makes the app installable on a phone. Supabase connection is intentionally postponed until the owner asks for it.
+
+## VALI MIRROR (preview, demo data)
+- /mirror: per-city coverage (records, categories, localities, verification, freshness), "not found in checked sources" gaps, rule-based category explanation, all-cities comparison, limitations panel.
+- Confidence label is a record-count heuristic only. Device-local businesses are not included. No live sources or AI.

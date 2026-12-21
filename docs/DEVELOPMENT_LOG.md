@@ -37,3 +37,7 @@
 - Android packaging documented, not built (no hosted HTTPS address or signing key yet).
 - Community moderation model: an open report hides the content; dismiss restores it; remove keeps it hidden. One open report per target.
 - Lint rule `prefer-const` caught a test; fixed. Warning text for personal contact reworded to read naturally.
+
+## 2026-12-21 — VALI MIRROR (demo mode)
+- Coverage is pure functions (`features/mirror/coverage.ts`), server-rendered; city and category are URL params so views are linkable.
+- Wording rule enforced by test: a gap is "not found in checked sources", never "does not exist".

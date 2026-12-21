@@ -97,7 +97,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "A digital representation of a city built from properly sourced information, with coverage gaps, data freshness and honest limitations.",
     group: "signature",
-    status: "planned",
+    status: "preview",
     phase: 4,
     icon: Landmark,
     capabilities: [
