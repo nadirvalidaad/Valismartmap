@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Bot, Compass, Home, LayoutGrid, Map, X } from "lucide-react";
 import { NavLinks } from "./nav-links";
+import { InstallButton } from "@/components/pwa/install-button";
 import { cn } from "@/lib/utils/cn";
 
 const TABS = [
@@ -74,6 +75,7 @@ export function MobileNav() {
         </div>
         <div className="overflow-y-auto p-4">
           <NavLinks onNavigate={() => dialogRef.current?.close()} />
+          <div className="mt-6"><InstallButton /></div>
         </div>
       </dialog>
     </>

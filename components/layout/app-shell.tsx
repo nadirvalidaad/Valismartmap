@@ -5,6 +5,7 @@ import { Logo } from "./logo";
 import { NavLinks } from "./nav-links";
 import { MobileNav } from "./mobile-nav";
 import { SearchForm } from "./top-search";
+import { InstallButton } from "@/components/pwa/install-button";
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
@@ -22,6 +23,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Logo />
           </div>
           <NavLinks />
+          <div className="mt-auto pb-2"><InstallButton /></div>
         </div>
       </aside>
 
