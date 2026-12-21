@@ -73,7 +73,7 @@ Everything in Phases 2-8: real data, auth, map, business profiles/claims, PORTAL
 - Decision on a real data source for the first city (e.g. owner-submitted, OpenStreetMap, licensed).
 
 ## Next milestone
-VALI MARKETPLACE (provider profiles, quote requests). Hosting on Vercel is the step that makes the app installable on a phone. Supabase connection is intentionally postponed until the owner asks for it.
+Real hosting (Vercel) and a first APK run via GitHub Actions; then VALI WORLD LINK or LEADS. Hosting on Vercel is the step that makes the app installable on a phone. Supabase connection is intentionally postponed until the owner asks for it.
 
 ## VALI MIRROR (preview, demo data)
 - /mirror: per-city coverage (records, categories, localities, verification, freshness), "not found in checked sources" gaps, rule-based category explanation, all-cities comparison, limitations panel.
@@ -82,3 +82,9 @@ VALI MARKETPLACE (provider profiles, quote requests). Hosting on Vercel is the s
 ## Business comparison (preview, demo data)
 - /business/compare: pick up to 3 businesses (URL `?ids=`), side-by-side stored facts, differing rows flagged, missing = "Not available". No score or ranking by design.
 - Device-local businesses are not included yet.
+
+## VALI MARKETPLACE (preview, demo data)
+- /marketplace: 6 fictional "Sample …" providers, filter by city/category/text, request a quote, My requests (withdraw/delete). Requests are saved on this device only; no provider receives them, no payments, no real quotes.
+
+## Android APK build (set up, untested)
+- `.github/workflows/android-apk.yml` + `mobile/` (Capacitor 7). Not run yet; no Android SDK in the dev environment.

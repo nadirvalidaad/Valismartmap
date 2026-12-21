@@ -45,3 +45,7 @@
 ## 2026-12-21 — Business comparison
 - Selection lives in the URL so comparisons are linkable and server-rendered. A test guards against adding score/rank rows.
 - Browser test lesson: wait for the clicked link's new state, not just networkidle, after client navigation.
+
+## 2026-12-21 — MARKETPLACE and APK pipeline
+- Marketplace follows the CRM/Community pattern (pure store + schema + tests). Providers are props, never stored as real.
+- APK: SDK not installable here, so the build runs in GitHub Actions. The wrapper loads the hosted URL (server.url injected at build time from the workflow input); a bundled offline build is not possible because the app uses server rendering.

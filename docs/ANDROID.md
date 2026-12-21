@@ -1,6 +1,13 @@
 # VALI SMART MAP as an app (Android, iPhone, desktop)
 
-**Status: the web app is an installable PWA. No Android APK/AAB has been built or tested.** Building one needs a hosted HTTPS address and the Android toolchain, neither of which exists yet.
+**Status: the web app is an installable PWA. An Android APK build is set up (GitHub Actions + Capacitor wrapper in `mobile/`) but has NOT been run or tested yet.** The Android SDK is not available in the environment where this code was written, so the first real build happens on GitHub. The APK opens your hosted site, so it needs the HTTPS address from Step 1.
+
+## Build the APK on GitHub (no Android Studio needed)
+1. Host the app first (Step 1 below) and copy the `https://….vercel.app` address.
+2. On GitHub open the repo, tab **Actions**, workflow **Build Android APK**, **Run workflow** (branch `phase-1-foundation`), paste the address, run.
+3. After a few minutes the APK appears under **Releases** (`vali-smart-map-debug.apk`) and as a run artifact.
+4. On the phone download it, allow "install unknown apps" for your browser, install.
+Notes: it is a debug-signed APK for testing, not a Play Store build. If the workflow fails, the log of the failing step says why; send it over.
 
 ## What is already done (tested in headless Chrome)
 - Web app manifest (`app/manifest.ts`): name, standalone display, icons (192, 512, maskable), shortcuts (Discover, Add business, CRM, Scan a sign).

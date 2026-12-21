@@ -224,7 +224,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "Provider profiles, quote requests and request tracking. Payments are not implemented until providers and legal requirements are in place.",
     group: "growth",
-    status: "planned",
+    status: "preview",
     phase: 6,
     icon: Store,
     capabilities: ["Provider profiles", "Quote requests", "Request tracking"],

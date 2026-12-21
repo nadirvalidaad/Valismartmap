@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VALI SMART MAP</string>
+    <string name="title_activity_main">VALI SMART MAP</string>
+    <string name="package_name">app.valismartmap.android</string>
+    <string name="custom_url_scheme">app.valismartmap.android</string>
+</resources>

@@ -1,0 +1,81 @@
+name: Build Android APK
+
+# Builds an installable (debug-signed) APK that opens your hosted VALI SMART MAP site.
+# Run it from the GitHub "Actions" tab: Build Android APK -> Run workflow.
+# The APK is attached to a GitHub Release so you get a normal download link.
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: "Hosted HTTPS address of the app, e.g. https://your-app.vercel.app"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check the address
+        env:
+          APP_URL: ${{ inputs.app_url }}
+        run: |
+          case "$APP_URL" in
+            https://*) echo "Using $APP_URL" ;;
+            *) echo "::error::app_url must start with https://"; exit 1 ;;
+          esac
+
+      - run: npm ci
+
+      - name: Point the app at the hosted site
+        env:
+          APP_URL: ${{ inputs.app_url }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const c = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
+            c.server = { url: process.env.APP_URL, cleartext: false };
+            fs.writeFileSync("capacitor.config.json", JSON.stringify(c, null, 2));
+          '
+
+      - run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Name the file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk vali-smart-map-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vali-smart-map-debug-apk
+          path: mobile/vali-smart-map-debug.apk
+
+      - name: Publish to a GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-debug-${{ github.run_number }}
+          name: Android debug APK #${{ github.run_number }}
+          body: |
+            Debug-signed APK that opens ${{ inputs.app_url }}.
+            Not a Play Store build. To install, allow "install unknown apps" on your phone.
+          files: mobile/vali-smart-map-debug.apk
