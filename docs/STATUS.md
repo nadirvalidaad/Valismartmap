@@ -38,6 +38,20 @@
   - **Opportunity Scout**: transparent category-pairing rules (`features/intelligence/scout.ts`), each suggestion shown with its reason and a "Rule-based suggestion" label. Optional same-city filter. "Draft introduction" produces an editable text from known facts only (no contact details), with Copy; "Save to CRM" adds a lead (consent unknown) with the reason as a note. Nothing is ever sent.
 - Checked in headless Chrome: scanner, scout result and reason, draft, clipboard copy, same-city empty state, save to CRM and lead visible in `/crm`, no-rule-match state, zero non-GET requests, no console errors.
 
+## Completed (App / PWA)
+- Installable PWA: manifest with shortcuts, generated icons (any, maskable, Apple touch), service worker, offline page, install button. Tested in headless Chrome against a production build: manifest and icons served, worker activated and controlling the page, visited pages load offline, unvisited pages show the offline screen. See `docs/ANDROID.md`.
+
+## Not completed (App)
+Real phone install and Lighthouse audit, hosting (needs your Vercel or similar account), Android APK/AAB, push notifications.
+
+## Completed (VALI COMMUNITY, demo mode)
+- `/community`: feed with type (question, recommendation, event, lost & found, local issue) and city filters; new post form (events need a date); comments; "Helpful" reaction; report with reason; moderation tab where reported content is hidden until you dismiss (restore) or remove it.
+- Four clearly labelled "Sample post (demo)" posts; everything else is yours and stored on this device only. A warning appears if a post appears to contain a phone number or email.
+- Checked in headless Chrome: filters, validation, event date rule, contact warning, post, helpful, comment, report, hide-while-reported, dismiss restores, reload persistence, zero non-GET requests, no console errors.
+
+## Not completed (Community)
+Real users/identities, shared feed across people, real moderators and audit log, City Missions, notifications, image attachments, threaded replies.
+
 ## Not completed
 Business comparison, city reports, website/social checks (would need server-side fetching and respect for each site's terms), AI-written analysis.
 
@@ -59,4 +73,4 @@ Everything in Phases 2-8: real data, auth, map, business profiles/claims, PORTAL
 - Decision on a real data source for the first city (e.g. owner-submitted, OpenStreetMap, licensed).
 
 ## Next milestone
-VALI COMMUNITY (city feed, Q&A, events, local issue reports with reporting/moderation tools), then VALI MIRROR city coverage view over the demo data, then business comparison. Supabase connection is intentionally postponed until the owner asks for it.
+VALI MIRROR (city coverage view with data freshness and limitations, over demo data), then business comparison, then VALI MARKETPLACE (provider profiles, quote requests). Hosting on Vercel is the step that makes the app installable on a phone. Supabase connection is intentionally postponed until the owner asks for it.

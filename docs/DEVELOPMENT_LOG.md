@@ -31,3 +31,9 @@
 ## 2026-12-21 — VALI INTELLIGENCE v0 (demo mode)
 - Scanner and Scout are deterministic rules, not AI. Every suggestion carries its reason; the UI labels them "Rule-based suggestion" and says they are not evidence of interest.
 - Scout drafts are text only and use known facts; sending is always the user's own action.
+
+## 2026-12-21 — App (PWA) and VALI COMMUNITY
+- PWA added without a library to keep control over what is cached. Verified offline behaviour with Playwright (`context.set_offline`).
+- Android packaging documented, not built (no hosted HTTPS address or signing key yet).
+- Community moderation model: an open report hides the content; dismiss restores it; remove keeps it hidden. One open report per target.
+- Lint rule `prefer-const` caught a test; fixed. Warning text for personal contact reworded to read naturally.

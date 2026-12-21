@@ -32,3 +32,9 @@ Deviation from the suggested structure: `features/` replaces per-module top-leve
 - **Security**: RLS enabled on every table in the migration; roles live in a user-unwritable table checked by a `security definer` function; owners cannot update `verification`/`origin` (column grants); secret key is never imported by browser code.
 - **Cache Components**: enabled by the Next.js 16 scaffold. Pages using `searchParams` or cookies must sit inside `<Suspense>` (see `app/search/page.tsx`).
 - **Design**: dark-first only for now (tokens in `app/globals.css`). A light theme is deferred.
+
+## App shell and offline (PWA)
+`app/manifest.ts` (Next metadata route), `public/sw.js` (hand-written, no library), `components/pwa/*`. The worker handles only same-origin GET requests and caches no user data (user data is in localStorage). It is registered in production builds only so development never serves stale files. Bump `VERSION` in `sw.js` to invalidate caches when its strategy changes.
+
+## Device-local demo modules
+Business, CRM, Community, Portal and Intelligence persist through `lib/local/create-store.ts` (one localStorage key per module: `vali.demo.v1`, `vali.crm.v1`, `vali.community.v1`). Logic is pure and unit-tested; UI only calls it. These stores are the seam where Supabase repositories replace local state later.

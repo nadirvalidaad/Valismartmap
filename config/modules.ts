@@ -212,7 +212,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "Questions and answers, local recommendations, events, City Missions, issue reporting and moderation tools.",
     group: "growth",
-    status: "planned",
+    status: "preview",
     phase: 6,
     icon: Users,
     capabilities: ["City feed and Q&A", "Events and City Missions", "Reporting and moderation"],

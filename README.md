@@ -5,7 +5,7 @@
 
 Source-aware business and city intelligence: discovery, business identity, city insight, opportunity networking and a permission-based AI agent.
 
-> **Status: Phase 1 (foundation).** The app shell, VALI HOME, search over **demo data** and placeholder module routes work. Everything else is planned and labelled as such. See [docs/STATUS.md](docs/STATUS.md).
+> **Status: working demo.** Home, Discover, Map (needs a tile provider), Business, CRM, Portal, Intelligence and Community work on **demo data and device-local storage**. No database is connected. Everything else is planned and labelled as such. See [docs/STATUS.md](docs/STATUS.md).
 
 ## Run locally
 
@@ -14,6 +14,9 @@ npm install
 cp .env.example .env.local   # optional: blank = demo mode
 npm run dev                  # http://localhost:3000
 ```
+
+## Install as an app
+The site is an installable PWA. See [docs/ANDROID.md](docs/ANDROID.md) for hosting and installing on a phone.
 
 ## Quality checks
 
