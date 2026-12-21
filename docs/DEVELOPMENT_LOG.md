@@ -41,3 +41,7 @@
 ## 2026-12-21 — VALI MIRROR (demo mode)
 - Coverage is pure functions (`features/mirror/coverage.ts`), server-rendered; city and category are URL params so views are linkable.
 - Wording rule enforced by test: a gap is "not found in checked sources", never "does not exist".
+
+## 2026-12-21 — Business comparison
+- Selection lives in the URL so comparisons are linkable and server-rendered. A test guards against adding score/rank rows.
+- Browser test lesson: wait for the clicked link's new state, not just networkidle, after client navigation.
