@@ -27,3 +27,7 @@
 ## 2026-12-20 — VALI PORTAL (demo mode)
 - Chose not to fake OCR: a mock that invents text would simulate an integration. The provider interface exists; the user types the sign text.
 - Matching is token-based Dice similarity with a one-letter typo tolerance for words of 5+ letters; thresholds 0.5 (possible match) and 0.85 (possible duplicate). These are heuristics and are labelled "text similarity", not identity.
+
+## 2026-12-21 — VALI INTELLIGENCE v0 (demo mode)
+- Scanner and Scout are deterministic rules, not AI. Every suggestion carries its reason; the UI labels them "Rule-based suggestion" and says they are not evidence of interest.
+- Scout drafts are text only and use known facts; sending is always the user's own action.

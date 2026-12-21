@@ -200,7 +200,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "City reports, business comparison, Opportunity Scout and the Digital Presence Scanner.",
     group: "growth",
-    status: "planned",
+    status: "preview",
     phase: 4,
     icon: LineChart,
     capabilities: ["Business comparison", "Opportunity Scout", "Digital Presence Scanner"],

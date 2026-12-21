@@ -32,6 +32,15 @@
 - **OCR is not connected.** `features/portal/ocr.ts` defines the provider interface; the only implementation is manual entry and reports `connected: false`. A real provider needs server-side processing and explicit consent before an image leaves the device.
 - Checked in headless Chrome with a real PNG upload: SVG rejected, preview, suggestions, duplicate flag, confirm gating, city validation, create, shows in dashboard, no-match message, and zero non-GET network requests (nothing uploaded).
 
+## Completed (VALI INTELLIGENCE v0, demo mode)
+- `/intelligence`: pick a business (demo records or ones saved on this device), then:
+  - **Digital Presence Scanner**: 7 checks (website incl. https, phone, hours, description length, location, owner confirmation, freshness) with a prioritised "what to do next" list. It reads only the stored profile fields; it does **not** visit websites or social pages, and the page says so.
+  - **Opportunity Scout**: transparent category-pairing rules (`features/intelligence/scout.ts`), each suggestion shown with its reason and a "Rule-based suggestion" label. Optional same-city filter. "Draft introduction" produces an editable text from known facts only (no contact details), with Copy; "Save to CRM" adds a lead (consent unknown) with the reason as a note. Nothing is ever sent.
+- Checked in headless Chrome: scanner, scout result and reason, draft, clipboard copy, same-city empty state, save to CRM and lead visible in `/crm`, no-rule-match state, zero non-GET requests, no console errors.
+
+## Not completed
+Business comparison, city reports, website/social checks (would need server-side fetching and respect for each site's terms), AI-written analysis.
+
 ## Not completed
 Real OCR, image storage, ownership claim from a scanned sign (needs accounts), matching by location/phone.
 
@@ -50,4 +59,4 @@ Everything in Phases 2-8: real data, auth, map, business profiles/claims, PORTAL
 - Decision on a real data source for the first city (e.g. owner-submitted, OpenStreetMap, licensed).
 
 ## Next milestone
-Digital Presence Scanner / Opportunity Scout (rule-based, on existing profiles), then Community. Supabase connection is intentionally postponed until the owner asks for it.
+VALI COMMUNITY (city feed, Q&A, events, local issue reports with reporting/moderation tools), then VALI MIRROR city coverage view over the demo data, then business comparison. Supabase connection is intentionally postponed until the owner asks for it.
