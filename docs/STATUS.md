@@ -73,7 +73,7 @@ Everything in Phases 2-8: real data, auth, map, business profiles/claims, PORTAL
 - Decision on a real data source for the first city (e.g. owner-submitted, OpenStreetMap, licensed).
 
 ## Next milestone
-Real hosting (Vercel) and a first APK run via GitHub Actions; then VALI LEADS. Hosting on Vercel is the step that makes the app installable on a phone. Supabase connection is intentionally postponed until the owner asks for it.
+Real hosting (Vercel) and a first APK run via GitHub Actions. Remaining planned modules: see config/modules.ts (status `planned`). Hosting on Vercel is the step that makes the app installable on a phone. Supabase connection is intentionally postponed until the owner asks for it.
 
 ## VALI MIRROR (preview, demo data)
 - /mirror: per-city coverage (records, categories, localities, verification, freshness), "not found in checked sources" gaps, rule-based category explanation, all-cities comparison, limitations panel.
@@ -92,3 +92,7 @@ Real hosting (Vercel) and a first APK run via GitHub Actions; then VALI LEADS. H
 ## VALI WORLD LINK (preview, demo data)
 - /world-link: search other cities/countries by wanted category (optional own category for an explained relevance reason), prepare an introduction draft from facts you type, approval-gated history (draft -> approved -> "I sent it myself"; closed).
 - The app never sends anything. Translation-ready profiles are NOT built yet (only English labels used).
+
+## VALI LEADS (preview, demo data)
+- /leads: filter by city, category, keyword, verified-only, has-public-contact; every lead lists why it matched; saved lead lists with notes; CSV export of your own list (formula-injection guarded).
+- Contacts appear only if already in a record. No scraping, enrichment or guessed contacts. Device-local businesses not included yet.

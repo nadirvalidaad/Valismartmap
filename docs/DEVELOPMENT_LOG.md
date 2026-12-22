@@ -52,3 +52,8 @@
 
 ## 2026-12-22 — VALI WORLD LINK
 - Status transitions are enforced in the pure store (no draft -> sent shortcut), tested. Result order is verified-first then alphabetical, deliberately not a score.
+
+## 2026-12-22 — VALI LEADS
+- "Explainable relevance" is implemented as the list of satisfied filters, not a hidden score.
+- CSV cells starting with = + - @ are prefixed with ' so spreadsheets do not run them as formulas; tested.
+- Browser-test lesson: a tab and an action button can share a label; select the button by excluding role=tab.

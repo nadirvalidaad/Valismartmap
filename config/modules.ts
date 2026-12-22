@@ -236,7 +236,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "Search, saved lead lists, research notes and permitted exports. No scraping of prohibited platforms and no invented contacts.",
     group: "growth",
-    status: "planned",
+    status: "preview",
     phase: 5,
     icon: Target,
     capabilities: ["Location and category targeting", "Saved lead lists", "Explainable relevance"],
