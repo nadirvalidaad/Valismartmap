@@ -150,7 +150,7 @@ export const MODULES: ModuleDefinition[] = [
     description:
       "Find suppliers, distributors and agencies across cities and countries and prepare introduction requests. Nothing is sent without explicit approval.",
     group: "signature",
-    status: "planned",
+    status: "preview",
     phase: 5,
     icon: Globe2,
     capabilities: [

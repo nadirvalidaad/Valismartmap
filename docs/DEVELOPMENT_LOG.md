@@ -49,3 +49,6 @@
 ## 2026-12-21 — MARKETPLACE and APK pipeline
 - Marketplace follows the CRM/Community pattern (pure store + schema + tests). Providers are props, never stored as real.
 - APK: SDK not installable here, so the build runs in GitHub Actions. The wrapper loads the hosted URL (server.url injected at build time from the workflow input); a bundled offline build is not possible because the app uses server rendering.
+
+## 2026-12-22 — VALI WORLD LINK
+- Status transitions are enforced in the pure store (no draft -> sent shortcut), tested. Result order is verified-first then alphabetical, deliberately not a score.
